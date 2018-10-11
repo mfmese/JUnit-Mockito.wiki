@@ -22,5 +22,8 @@
       public boolean matches(string s){
          return turkSehirlerListesi.contains(s)
     }}}
+* * assertThat(items).extracting("name").contains("john","march");
+* * assertThat(items).extracting("name","id").contains(tuple("john",1),tuple("march",5));
+* * assertThat(extractProperty("id", Integer.class).from(items)).containsExactly(1,2,3,4,5);
 
 # Uygulama
