@@ -2,8 +2,13 @@
 * JUnit uygulamaya ait birim testlerin yazılması için kullanılır. 
 
 # Ne için kullanılır?
+* Neden Mock kullanılır: Birim testi sadece bir birimi test eder. Mock sayesinde o birim içerisindeki diğer nesnelerin yan etkisi olmaması sağlanır. Gerçek nesneler yavaş olup, mock nesneler hızlı geri bildirim verirler. Gerçek nesneler beklenmedik durumlar ortaya çıkarabilir. Gerçek nesneler yapılandırılması zordur. 
+
 
 # Terimler
+* Mock : gerçek sınıfın bire bir taklit eden nesnedir. Mockito, Jmock, PowerMock,  EasyMock kütüphaneleri vardır. 
+* Spy : gerçek ve mock nesne beraber çalışabilir.
+
 ## Mockito
 * Nesnelerin mock'lanmasını sağlayan bir kütüphanedir.
 
