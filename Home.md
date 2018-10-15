@@ -7,10 +7,29 @@
 
 # Terimler
 * Mock : gerçek sınıfın bire bir taklit eden nesnedir. Mockito, Jmock, PowerMock,  EasyMock kütüphaneleri vardır. 
-* Spy : gerçek ve mock nesne beraber çalışabilir.
+* Spy : gerçek ve mock nesne beraber çalışabilir. Spy nesneler her zaman gerçek nesneyi çağırır fakat davranışı mock kullanarak değiştirilebilir.
 
 ## Mockito
 * Nesnelerin mock'lanmasını sağlayan bir kütüphanedir.
+* Birim testi sadece bir birimi test etmelidir. Bağımlılıkların yan etkisini ortadan kaldırmak için kullanılır.
+* Bir senaryo için bağımlılıkları doğru bir şekilde yönlendirir.
+* Gerçek nesneler ortaya beklenmedik durumlar çıkartabilir.
+* Gerçek nesneler yavaştır.
+* Gerçek nesneler tekrar edilebilir değildir.
+* Gerçek nesnelerin yapılandırılması zordur.
+* DummyService service = mock(DummyService.class);
+when(service.getCustomer(eq("istanbul"))).thenReturn("customerİstanbul");
+string customer = service.getCustomer("istanbul");
+assertThat(customer).isEqualTo("customerİstanbul");
+* when(service.getCustomer(eq("istanbul"))).thenThrow(new RuntimeException());
+* doNothing().when(service.getCustomer(anyString()));
+* doReturn("customerİstanbul").when(service.getCustomer("istanbul"));
+* doThrow(new IllegalArgumentException()).when(service.getCustomer("istanbul"));
+* doCallRealMethod().when(service.getCustomer("istanbul"));
+
+* DummyService service = spy(new DummyServiceImpl());
+doNothing().when(service).addCustomer(eq("Istanbul"));
+service.addCustomer("Istanbul");
 
 ## AssertJ
 * Assertion işlemleri yapmamızı sağlayan bir kütüphanedir. assertJ için tüm eşleşmeler assertThat içerisinde yazılır.
