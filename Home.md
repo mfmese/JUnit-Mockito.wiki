@@ -1,9 +1,8 @@
 # Nedir?
-* JUnit uygulamaya ait birim testlerin yazılması için kullanılır. 
+* JUnit uygulamaya ait birim testlerin yazılması için kullanılır. Mockito ise gerçek nesnelerimizin mocklanarak sanal nesne oluşturulması için kullanılır
 
 # Ne için kullanılır?
-* Neden Mock kullanılır: Birim testi sadece bir birimi test eder. Mock sayesinde o birim içerisindeki diğer nesnelerin yan etkisi olmaması sağlanır. Gerçek nesneler yavaş olup, mock nesneler hızlı geri bildirim verirler. Gerçek nesneler beklenmedik durumlar ortaya çıkarabilir. Gerçek nesneler yapılandırılması zordur. 
-
+* Neden Mock kullanılır: Birim testi sadece bir birimi test eder. Mock sayesinde o birim içerisindeki diğer nesnelerin yan etkisi olmaması sağlanır. Gerçek nesneler yavaş olup, mock nesneler hızlı geri bildirim verirler. Gerçek nesneler beklenmedik durumlar ortaya çıkarabilir. Gerçek nesneler yapılandırılması zordur. * 
 
 # Terimler
 * Mock : gerçek sınıfın bire bir taklit eden nesnedir. Mockito, Jmock, PowerMock,  EasyMock kütüphaneleri vardır. 
@@ -11,12 +10,6 @@
 
 ## Mockito
 * Nesnelerin mock'lanmasını sağlayan bir kütüphanedir.
-* Birim testi sadece bir birimi test etmelidir. Bağımlılıkların yan etkisini ortadan kaldırmak için kullanılır.
-* Bir senaryo için bağımlılıkları doğru bir şekilde yönlendirir.
-* Gerçek nesneler ortaya beklenmedik durumlar çıkartabilir.
-* Gerçek nesneler yavaştır.
-* Gerçek nesneler tekrar edilebilir değildir.
-* Gerçek nesnelerin yapılandırılması zordur.
 * DummyService service = mock(DummyService.class);
 when(service.getCustomer(eq("istanbul"))).thenReturn("customerİstanbul");
 string customer = service.getCustomer("istanbul");
